@@ -138,7 +138,9 @@ public class MainActivity extends Activity {
     // Features a cleanup may turn off but someone may want back now and then. A home screen can't turn
     // an app on or off itself (only adb or the system can), so each row shows whether it's on and opens
     // the app's page in Settings, where Android offers Turn on / Turn off. Only installed ones are listed.
-    private static final String[][] OPTIONAL = {
+    // The list comes from optional.txt at build time (Optionals.java), so each TV can have its own.
+    // These three get a translated name; any other app shows the name Android gives it.
+    private static final String[][] OPTIONAL_NAMES = {
         {"com.google.android.apps.mediashell", "Cast from your phone"},
         {"com.google.android.katniss", "Voice search"},
         {"com.google.android.tv.remote.service", "Phone as a remote"},
@@ -1093,15 +1095,18 @@ public class MainActivity extends Activity {
         catch (Exception ignored) {}
     }
 
-    // The OPTIONAL rows installed on this TV, with whether each is on now (true) or turned off.
+    // The optional features installed on this TV, with whether each is on now (true) or turned off.
     private List<Object[]> optionalFeatures() {
         List<Object[]> out = new ArrayList<>();
-        for (String[] f : OPTIONAL) {
+        PackageManager pm = getPackageManager();
+        for (String pkg : Optionals.LIST) {
             try {
                 @SuppressWarnings("deprecation")
-                android.content.pm.ApplicationInfo ai = getPackageManager()
-                        .getApplicationInfo(f[0], PackageManager.GET_DISABLED_COMPONENTS);
-                out.add(new Object[] {f[0], f[1], ai.enabled});
+                android.content.pm.ApplicationInfo ai = pm.getApplicationInfo(pkg, PackageManager.GET_DISABLED_COMPONENTS);
+                String name = null;
+                for (String[] n : OPTIONAL_NAMES) if (n[0].equals(pkg)) name = Strings.t(n[1]);
+                if (name == null) name = pm.getApplicationLabel(ai).toString();
+                out.add(new Object[] {pkg, name, ai.enabled});
             } catch (PackageManager.NameNotFoundException ignored) {}
         }
         return out;
@@ -1111,7 +1116,7 @@ public class MainActivity extends Activity {
         final List<Object[]> features = optionalFeatures();
         List<String> labels = new ArrayList<>();
         for (Object[] f : features)
-            labels.add(Strings.t((String) f[1]) + "  ·  " + Strings.t((Boolean) f[2] ? "On" : "Off"));
+            labels.add(f[1] + "  ·  " + Strings.t((Boolean) f[2] ? "On" : "Off"));
         panel(Strings.t("Optional features"), labels, which -> {
             Uri pkg = Uri.parse("package:" + features.get(which)[0]);
             try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg)

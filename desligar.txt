@@ -8,22 +8,22 @@ com.tcl.bi                                  # coleta de dados da TCL
 com.tcl.usercenter                          # conta TCL (na RT41K o appstatecontroller religa no boot: não adianta, mas não faz mal)
 com.tcl.esticker                            # demonstração de loja
 com.tcl.keyhelp                             # ajuda das teclas
-com.google.android.marvin.talkback          # TalkBack (leitor de tela)
+com.google.android.marvin.talkback          # TalkBack (leitor de tela) [toggle]
 
-## Leva 2: opcionais (ficam com liga/desliga em Configurações > Opcionais e no tv-toggle)
-com.google.android.apps.mediashell          # transmitir do celular (Chromecast embutido)
-com.google.android.katniss                  # busca por voz
-com.google.android.tv.remote.service        # celular como controle
+## Leva 2: recursos que alguém pode querer de volta (sugestão: toggle na TV)
+com.google.android.apps.mediashell          # transmitir do celular (Chromecast embutido) [toggle]
+com.google.android.katniss                  # busca por voz [toggle]
+com.google.android.tv.remote.service        # celular como controle [toggle]
 
 ## Leva 3: recomendações, apps sem uso e lojas
 com.google.android.tvrecommendations        # recomendações/propaganda do Google
 com.google.android.leanbacklauncher.recommendations
 com.google.android.music                    # Play Música (serviço encerrado)
-com.google.android.videos                   # Play Filmes
-com.google.android.play.games               # Play Games
+com.google.android.videos                   # Play Filmes [toggle]
+com.google.android.play.games               # Play Games [toggle]
 com.google.android.tv.bugreportsender       # relatórios de erro
 com.google.android.feedback                 # envio de feedback
-com.android.gallery3d                       # galeria
+com.android.gallery3d                       # galeria [toggle]
 com.android.printspooler                    # impressão
 android.autoinstalls.config.tcl.device      # instalador automático de apps da TCL
 com.tcl.appmarket2                          # loja de apps da TCL
@@ -33,11 +33,11 @@ com.tcl.copydatatotv                        # passar dados do celular (nessa TCL
 com.tcl.ttvs                                # coleta de dados da TCL (~40 MB de memória)
 com.tcl.messagebox                          # notificações e promoções da TCL
 com.tcl.waterfall.overseas                  # recomendações da TCL
-com.tcl.dashboard                           # painel rápido da TCL
-com.tcl.t_solo                              # Bluetooth "ouvir sozinho"
-com.tcl.smartalexa                          # Alexa (a TCL religa no boot, mas fica parada)
-com.google.android.youtube.tvmusic          # YouTube Music
+com.tcl.dashboard                           # painel rápido da TCL [toggle]
+com.tcl.t_solo                              # Bluetooth "ouvir sozinho" [toggle]
+com.tcl.smartalexa                          # Alexa (a TCL religa no boot, mas fica parada) [toggle]
+com.google.android.youtube.tvmusic          # YouTube Music [toggle]
 com.google.android.tv.assistant             # assistente do Google
 com.google.android.apps.nbu.smartconnect.tv # compartilhar arquivos por perto
-com.google.android.backdrop                 # Modo ambiente (protetor de tela com fotos; manter em OLED)
+com.google.android.backdrop                 # Modo ambiente (protetor de tela com fotos; manter em OLED) [toggle]
 com.tcl.tv.tclhome_passive                  # tela inicial passiva da TCL

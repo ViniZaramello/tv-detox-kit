@@ -28,10 +28,7 @@
         <package android:name="com.google.android.tv.inputplayer" />
         <!-- Google TV's own home screen, which HomeButton opens when Back is held. -->
         <package android:name="com.google.android.apps.tv.launcherx" />
-        <!-- The optional features the Settings menu lists, to show whether each is on or off. -->
-        <package android:name="com.google.android.apps.mediashell" />
-        <package android:name="com.google.android.katniss" />
-        <package android:name="com.google.android.tv.remote.service" />
+        <!-- build.sh adds one <package> here per app in the optional list (the Opcionais menu). -->
     </queries>
     <!-- Lets "Uninstall" in the app menu open Android's uninstall prompt. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />

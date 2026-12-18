@@ -1,0 +1,5 @@
+# Apps da seção Configurações > Opcionais (toggles na tela). Um pacote por linha.
+# O kit usa registros/<serial>-opcionais.txt de cada TV; este é o padrão.
+com.google.android.apps.mediashell      # transmitir do celular
+com.google.android.katniss              # busca por voz
+com.google.android.tv.remote.service    # celular como controle

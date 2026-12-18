@@ -23,8 +23,22 @@ rm -rf out; mkdir -p out/classes out/dex out/gen/com/ansub/tvhome
   echo "}; }"
 } > out/gen/com/ansub/tvhome/Apps.java
 
+# Optional features (Settings > Optional features): one package per line in ../opcionais.txt, or the file
+# OPTIONAL names. Compiled in as Optionals.java, and each one made visible to the app (Android 11+
+# hides other apps unless the manifest lists them). Only valid package names get through.
+OPT=${OPTIONAL:-../opcionais.txt}
+opt_pkgs() { [ -f "$OPT" ] && sed 's/#.*//' "$OPT" | tr -d ' \t\r' | grep -E '^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$'; }
+{
+  echo "package com.ansub.tvhome;"
+  echo "final class Optionals { static final String[] LIST = {"
+  opt_pkgs | sed 's/.*/    "&",/'
+  echo "}; }"
+} > out/gen/com/ansub/tvhome/Optionals.java
+{ echo "        <!-- optional features -->"; opt_pkgs | sed 's|.*|        <package android:name="&" />|'; } > out/queries.xml
+awk 'FNR==NR { q = q $0 "\n"; next } /<\/queries>/ { printf "%s", q } { print }' out/queries.xml AndroidManifest.xml > out/AndroidManifest.xml
+
 "$BT/aapt2" compile --dir res -o out/res.zip
-"$BT/aapt2" link -o out/base.apk -I "$JAR" --manifest AndroidManifest.xml --min-sdk-version 21 --target-sdk-version 34 out/res.zip
+"$BT/aapt2" link -o out/base.apk -I "$JAR" --manifest out/AndroidManifest.xml --min-sdk-version 21 --target-sdk-version 34 out/res.zip
 # shellcheck disable=SC2046 # javac and d8 want one argument per file, so the list is split on purpose
 javac -nowarn -Xlint:-options -encoding UTF-8 -source 1.8 -target 1.8 -bootclasspath "$JAR:$BT/core-lambda-stubs.jar" \
   -d out/classes $(find src out/gen -name "*.java")

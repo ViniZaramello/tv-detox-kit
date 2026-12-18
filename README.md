@@ -12,18 +12,31 @@ partida está em `app/BASE_COMMIT.txt`. As mudanças na tela inicial estão em `
 > reiniciarem sem parar. Tudo aqui *desliga* (não apaga) e fica anotado, e `desfazer.sh` volta tudo.
 > Mas faça uma leva por vez, reiniciando e testando entre elas.
 
+## Com uma IA (Claude Code, Codex)
+
+Abra a IA dentro desta pasta. Ela lê sozinha o `AGENTS.md` (o Claude Code chega nele pelo `CLAUDE.md`),
+que tem o roteiro, as regras de segurança e a regra de **sempre oferecer o toggle na TV** para cada app
+que ela propuser desligar. Depois é só colar:
+
+```text
+Quero usar este kit na minha TV <marca e modelo>. Siga o AGENTS.md.
+Os apps que eu uso são: <seus apps>.
+```
+
 ## O que tem aqui
 
 | Arquivo | Para quê |
 |---|---|
 | `config.env` | Padrões: apps da tela inicial (em ordem), minutos até dormir, caminhos das ferramentas |
 | `config.local.env` | Só no seu PC: o IP da sua TV e o que mais mudar (crie você) |
-| `desligar.txt` | Apps a desligar, em levas, com o que cada um é |
+| `AGENTS.md`, `CLAUDE.md` | Instruções para a IA: roteiro, segurança e a escolha entre desligar de vez ou virar toggle |
+| `desligar.txt` | Apps a desligar, em levas, com o que cada um é (`[toggle]` = sugerido como toggle na TV) |
+| `opcionais.txt` | Toggles padrão da seção Opcionais (cada TV ganha a sua lista em `registros/`) |
 | `manter.txt` | Apps que **nunca** são desligados, mesmo se aparecerem em `desligar.txt` |
 | `scripts/analisar.sh` | Só lê: modelo, memória, quem salvou o Wi-Fi e o que das listas existe na TV |
-| `scripts/limpar.sh` | Desliga leva por leva, perguntando antes de cada uma, e anota tudo em `registros/` |
+| `scripts/limpar.sh` | Leva por leva, pergunta de cada app: desligar de vez, virar toggle na TV ou manter. Anota tudo em `registros/` |
 | `scripts/reiniciar-e-checar.sh` | Espera 30 s, reinicia e confere se ligou, a tela, a rede, as entradas e a memória |
-| `scripts/tela.sh` | Compila e instala a tela inicial, e faz o botão Home abrir ela |
+| `scripts/tela.sh` | Compila e instala a tela inicial com os toggles desta TV, e faz o botão Home abrir ela |
 | `scripts/ajustes.sh` | Faz a TV dormir após `SLEEP_MIN` minutos parada |
 | `scripts/desfazer.sh` | Religa tudo o que foi anotado e volta a tela antiga (`--so-ajustes`: só o tempo de sono) |
 | `scripts/tv-toggle` | Liga/desliga cast, voz e celular-como-controle pelo notebook |
@@ -103,9 +116,20 @@ original do tv-detox.
 
 ## Opcionais: ligar e desligar pela tela
 
-Três recursos do Android TV ficam rodando o tempo todo, mesmo sem uso, e o kit desliga os três para a TV
-ficar mais leve. Desligado, o app não roda e não ocupa memória. Para usar de novo, não precisa de
-notebook: a tela inicial tem uma seção **Opcionais** só para isso.
+Qualquer app que o kit desliga pode virar um **toggle na TV**: continua desligado (não roda e não ocupa
+memória), mas aparece na tela inicial em **Configurações → Opcionais**, onde dá para ligar e desligar pelo
+controle, sem notebook. O `limpar.sh` pergunta isso de cada app:
+
+```text
+  com.google.android.katniss  busca por voz
+    [d/t/m] (sugestão: t)
+```
+
+`d` desliga de vez, `t` desliga e vira toggle, `m` mantém ligado. A sugestão vem de `desligar.txt`. Os
+toggles de cada TV ficam em `registros/<serial>-opcionais.txt`, e o `tela.sh` monta a seção com eles. Rode
+o `tela.sh` de novo sempre que a lista mudar.
+
+Por padrão, três recursos que ficam rodando o tempo todo viram toggle:
 
 | Toggle | App | O que deixa de funcionar quando desligado |
 |---|---|---|
@@ -141,7 +165,9 @@ TV=192.168.1.50:5555 scripts/tv-toggle status   # outra TV
 
 Observações:
 
-- A seção só lista os recursos que existem na TV. Se nenhum existir, ela some do menu.
+- A seção só lista os apps que existem na TV. Se nenhum existir, ela some do menu.
+- Os três acima aparecem com nome em português; qualquer outro app aparece com o nome que o Android dá a ele.
+- O `tv-toggle` do notebook conhece só os três padrão; para os outros, use `adb shell pm enable|disable-user --user 0 <pacote>`.
 - Se a atualização de um deles foi removida para liberar espaço (como na segunda TCL), ao ligar a Play Store
   baixa a atualização de novo, desde que haja espaço livre.
 - Os textos estão em português e inglês; nos outros idiomas da TV aparecem em inglês.
