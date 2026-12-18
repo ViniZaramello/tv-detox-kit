@@ -1,0 +1,43 @@
+# Apps que o kit desliga (pm disable-user: desliga, não apaga; desfazer.sh religa).
+# Formato: pacote  # o que é. Linhas "## nome" começam uma leva: limpar.sh pergunta antes de cada uma
+# e você deve reiniciar e testar a TV entre levas. Apps que não existem na TV são pulados.
+# Testado numa TCL RT41K (Android TV 9). Em outra marca/modelo, rode analisar.sh antes e revise.
+
+## Leva 1: TCL e acessibilidade
+com.tcl.bi                                  # coleta de dados da TCL
+com.tcl.usercenter                          # conta TCL (na RT41K o appstatecontroller religa no boot: não adianta, mas não faz mal)
+com.tcl.esticker                            # demonstração de loja
+com.tcl.keyhelp                             # ajuda das teclas
+com.google.android.marvin.talkback          # TalkBack (leitor de tela)
+
+## Leva 2: opcionais (ficam com liga/desliga em Configurações > Opcionais e no tv-toggle)
+com.google.android.apps.mediashell          # transmitir do celular (Chromecast embutido)
+com.google.android.katniss                  # busca por voz
+com.google.android.tv.remote.service        # celular como controle
+
+## Leva 3: recomendações, apps sem uso e lojas
+com.google.android.tvrecommendations        # recomendações/propaganda do Google
+com.google.android.leanbacklauncher.recommendations
+com.google.android.music                    # Play Música (serviço encerrado)
+com.google.android.videos                   # Play Filmes
+com.google.android.play.games               # Play Games
+com.google.android.tv.bugreportsender       # relatórios de erro
+com.google.android.feedback                 # envio de feedback
+com.android.gallery3d                       # galeria
+com.android.printspooler                    # impressão
+android.autoinstalls.config.tcl.device      # instalador automático de apps da TCL
+com.tcl.appmarket2                          # loja de apps da TCL
+com.tcl.copydatatotv                        # passar dados do celular (nessa TCL é PERSISTENT: é pulado)
+
+## Leva 4: TCL Android TV 11 (MT9221), opcional
+com.tcl.ttvs                                # coleta de dados da TCL (~40 MB de memória)
+com.tcl.messagebox                          # notificações e promoções da TCL
+com.tcl.waterfall.overseas                  # recomendações da TCL
+com.tcl.dashboard                           # painel rápido da TCL
+com.tcl.t_solo                              # Bluetooth "ouvir sozinho"
+com.tcl.smartalexa                          # Alexa (a TCL religa no boot, mas fica parada)
+com.google.android.youtube.tvmusic          # YouTube Music
+com.google.android.tv.assistant             # assistente do Google
+com.google.android.apps.nbu.smartconnect.tv # compartilhar arquivos por perto
+com.google.android.backdrop                 # Modo ambiente (protetor de tela com fotos; manter em OLED)
+com.tcl.tv.tclhome_passive                  # tela inicial passiva da TCL

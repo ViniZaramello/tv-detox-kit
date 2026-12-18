@@ -1,0 +1,11 @@
+app/out/
+app/apps.txt
+*.apk
+# chave que assina a tela inicial: guarde, mas não publique
+app/key.jks
+
+# registros de cada TV (número de série, IP): ficam só no seu PC
+registros/*
+!registros/.gitkeep
+# endereço e apps da sua TV
+config.local.env

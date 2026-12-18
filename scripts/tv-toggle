@@ -1,0 +1,37 @@
+#!/bin/sh
+# Liga/desliga recursos opcionais da TV de config.env (ou TV=ip:porta tv-toggle ...).
+# Uso: tv-toggle <cast|voz|celular> <on|off|status>
+#      tv-toggle status        (mostra os três)
+# A TV precisa estar ligada com a Depuração USB ativa.
+KIT=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+CFG_TV=$TV; . "$KIT/config.env"; [ -f "$KIT/config.local.env" ] && . "$KIT/config.local.env"; TV=${CFG_TV:-$TV}   # TV=ip:porta tv-toggle ... usa outra TV
+[ -x "$ADB" ] || ADB=adb
+
+pkg_of() {
+  case "$1" in
+    cast)    echo com.google.android.apps.mediashell ;;   # transmitir do celular (Chromecast embutido)
+    voz)     echo com.google.android.katniss ;;           # busca por voz do controle
+    celular) echo com.google.android.tv.remote.service ;; # celular como controle remoto
+    *) return 1 ;;
+  esac
+}
+
+"$ADB" connect "$TV" >/dev/null 2>&1
+a() { "$ADB" -s "$TV" shell "$@"; }
+
+status() {
+  p=$(pkg_of "$1")
+  if a pm list packages -d | grep -qx "package:$p"; then echo "$1: DESLIGADO ($p)"; else echo "$1: ligado ($p)"; fi
+}
+
+if [ "$1" = status ] || [ -z "$1" ]; then
+  for f in cast voz celular; do status "$f"; done; exit 0
+fi
+
+p=$(pkg_of "$1") || { echo "Recurso desconhecido: $1 (use cast, voz ou celular)"; exit 1; }
+case "$2" in
+  on)  a pm enable "$p" >/dev/null && status "$1" ;;
+  off) a pm disable-user --user 0 "$p" >/dev/null && status "$1" ;;
+  status|"") status "$1" ;;
+  *) echo "Use on, off ou status"; exit 1 ;;
+esac

@@ -1,0 +1,37 @@
+# Nunca desligar (limpar.sh se recusa a desligar qualquer um destes, mesmo se aparecer em desligar.txt).
+# Base: README do tv-detox (TCL notes, docs/debloat.md) e o que foi visto na TV do quarto.
+com.google.android.gms                      # Google Play services
+com.google.android.gsf
+com.android.vending                         # Play Store
+com.android.tv.settings                     # Configurações
+com.android.systemui
+com.google.android.tungsten.setupwraith     # setup (pode ter salvo o Wi-Fi)
+com.google.android.webview
+com.android.bluetooth
+com.android.providers.tv                    # framework de entradas
+com.google.android.inputmethod.latin        # Gboard
+com.tcl.tv                                  # Live TV: é quem mostra o HDMI
+com.tcl.tvinput                             # entradas HDMI e sintonizador
+com.tcl.tvpassthrough
+com.tcl.sourcemananger                      # escolha de entrada
+com.tcl.suspension                          # seletor de entrada (outros modelos)
+com.tcl.inputmethod.international           # teclado TCL
+com.tcl.providers.config
+com.tcl.useragreement
+com.tcl.framework.custom
+com.tcl.settings
+com.tcl.systemuioverlay
+com.tcl.tcl_bt_rcu_service                  # controle Bluetooth
+com.tcl.autopair                            # pareamento do controle
+com.tcl.keycustomfunctionservice            # teclas do controle
+com.tcl.partnercustomizer                   # atalhos do controle (Netflix, YouTube)
+com.tcl.versionUpdateApp                    # atualizações (escolha do dono)
+com.tcl.initsetup
+com.tcl.guard                               # PERSISTENT na MT9221
+com.tcl.system.server                       # PERSISTENT na MT9221
+com.tcl.appstatecontroller                  # liga/desliga apps por região a cada boot (também desliga propaganda de boot)
+com.tcl.xian.StartandroidService
+com.mediatek.wwtv.tvcenter                  # TCL com MediaTek: HDMI
+com.mediatek.tvinput
+com.mediatek.tv.service
+com.google.android.apps.tv.launcherx        # Google TV: nunca desligar a tela inicial

@@ -1,0 +1,2 @@
+base: b22a1e368ee56d670d11115d8408e9025488240b  (tv-detox main)
+As mudanças do app (menu Opcionais + redesenho) vivem só aqui em app/.

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tela inicial da TV</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@200;300;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0D0C}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #0E0D0C; font-family: Inter, system-ui, sans-serif; color: #F4F1EC">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: {{ambient}}; transition: background 400ms ease"></div>
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 88px 120px 64px; display: flex; flex-direction: column">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 30px; font-weight: 500; color: #B9B2A8; letter-spacing: 0.2px">terça-feira, 15 de dezembro</div>
+<div style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 208px; font-weight: 200; line-height: 1; letter-spacing: -6px; font-variant-numeric: tabular-nums">15:16</div>
+<div style="font-size: 30px; color: #8F887E; margin-top: 8px">Boa tarde</div>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); font-size: 24px; color: #CFC8BE">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0"></path><path d="M5 12.5a10 10 0 0 1 14 0"></path><path d="M8.5 16.1a5 5 0 0 1 7 0"></path><circle cx="12" cy="19.5" r="0.6"></circle></svg>
+Wi-Fi
+</div>
+</div>
+
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 26px">
+<div style="font-size: 24px; font-weight: 600; letter-spacing: 0.4px; color: #A39C92">Seus apps</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px; align-items: start">
+<sc-for list="{{apps}}" as="app" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<button type="button" onClick="{{app.pick}}" aria-label="{{app.name}}" style="{{app.tileStyle}}">
+<span style="{{app.markStyle}}">{{app.mark}}</span>
+</button>
+<div style="{{app.labelStyle}}">{{app.name}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="margin-top: 44px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px">
+<a href="#" style="display: flex; align-items: center; gap: 20px; height: 104px; box-sizing: border-box; padding: 0 28px; border-radius: 22px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08)">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E9E4DC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"></rect><path d="M7 11h10"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; font-weight: 600">HDMI 1</span><span style="font-size: 20px; color: #9D968C">Entrada</span></div>
+</a>
+<a href="#" style="display: flex; align-items: center; gap: 20px; height: 104px; box-sizing: border-box; padding: 0 28px; border-radius: 22px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08)">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E9E4DC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"></rect><path d="M7 11h10"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; font-weight: 600">HDMI 2</span><span style="font-size: 20px; color: #9D968C">Entrada</span></div>
+</a>
+<a href="#" style="display: flex; align-items: center; gap: 20px; height: 104px; box-sizing: border-box; padding: 0 28px; border-radius: 22px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08)">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E9E4DC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; font-weight: 600">Play Store</span><span style="font-size: 20px; color: #9D968C">Baixar apps</span></div>
+</a>
+<a href="Opcionais.dc.html" style="display: flex; align-items: center; gap: 20px; height: 104px; box-sizing: border-box; padding: 0 28px; border-radius: 22px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08)">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E9E4DC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10"></path><path d="M18 7h2"></path><circle cx="16" cy="7" r="2"></circle><path d="M4 17h2"></path><path d="M10 17h10"></path><circle cx="8" cy="17" r="2"></circle></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; font-weight: 600">Configurações</span><span style="font-size: 20px; color: #9D968C">Fundo, brilho, opcionais</span></div>
+</a>
+<a href="#" style="display: flex; align-items: center; gap: 20px; height: 104px; box-sizing: border-box; padding: 0 28px; border-radius: 22px; border: 2px dashed rgba(255,255,255,0.16)">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E9E4DC" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; font-weight: 600">Adicionar app</span><span style="font-size: 20px; color: #9D968C">Na fileira de cima</span></div>
+</a>
+</div>
+
+<div style="margin-top: 40px; display: flex; gap: 40px; font-size: 21px; color: #8A847A">
+<span><b style="color: #CFC8BE; font-weight: 600">OK</b> abre</span>
+<span><b style="color: #CFC8BE; font-weight: 600">Segure OK</b> para mover, trocar ou remover</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ambiente":{"editor":"boolean","default":true},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { focus: 0 }; }
+  renderVals() {
+    const apps = [
+      { name: 'Netflix', mark: 'NETFLIX', bg: '#000000', fg: '#E50914', glow: '229,9,20', font: "'Inter Tight'", w: 800, sp: '1px', size: 40 },
+      { name: 'YouTube', mark: 'YouTube', bg: '#FFFFFF', fg: '#0F0F0F', glow: '255,0,51', font: "'Inter Tight'", w: 700, sp: '-1px', size: 42 },
+      { name: 'Globoplay', mark: 'globoplay', bg: '#F2003D', fg: '#FFFFFF', glow: '242,0,61', font: "'Inter Tight'", w: 600, sp: '-1px', size: 40 },
+      { name: 'Disney+', mark: 'Disney+', bg: '#0A1A3C', fg: '#FFFFFF', glow: '40,110,230', font: "'Inter Tight'", w: 600, sp: '0px', size: 42 },
+      { name: 'Prime Video', mark: 'prime video', bg: '#1A98FF', fg: '#FFFFFF', glow: '26,152,255', font: "'Inter Tight'", w: 700, sp: '-0.5px', size: 36 },
+      { name: 'Spotify', mark: 'Spotify', bg: '#121212', fg: '#1ED760', glow: '30,215,96', font: "'Inter Tight'", w: 700, sp: '-1px', size: 42 },
+    ];
+    const f = this.state.focus;
+    const on = this.props.ambiente ?? true;
+    const g = apps[f].glow;
+    const x = 120 + f * 285 + 126;
+    return {
+      ambient: on
+        ? 'radial-gradient(1100px 620px at ' + x + 'px 760px, rgba(' + g + ',0.22), rgba(' + g + ',0) 70%)'
+        : 'transparent',
+      apps: apps.map((a, i) => {
+        const sel = i === f;
+        return {
+          name: a.name,
+          mark: a.mark,
+          pick: () => this.setState({ focus: i }),
+          tileStyle: 'all: unset; cursor: pointer; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: ' + a.bg + '; transition: transform 180ms ease, box-shadow 180ms ease; transform-origin: center bottom; '
+            + (sel
+              ? 'transform: scale(1.1) translateY(-6px); box-shadow: 0 0 0 4px #F4F1EC, 0 24px 60px rgba(' + a.glow + ',0.45);'
+              : 'transform: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); filter: brightness(0.82);'),
+          markStyle: 'font-family: ' + a.font + ', Inter, sans-serif; font-weight: ' + a.w + '; font-size: ' + a.size + 'px; letter-spacing: ' + a.sp + '; color: ' + a.fg + '; line-height: 1',
+          labelStyle: 'text-align: center; font-size: 24px; font-weight: 600; margin-top: 6px; transition: opacity 180ms ease; color: #F4F1EC; opacity: ' + (sel ? 1 : 0),
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>
