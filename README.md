@@ -1,7 +1,9 @@
 # tv-detox-kit
 
-Tudo o que foi feito numa **TCL com Android TV 9** (TCL, Android TV 9), empacotado para repetir em outra TV:
-limpeza de apps, a tela inicial redesenhada, o menu **Opcionais** e o ajuste de sono.
+Tudo o que foi feito em duas TVs **TCL com Android TV** (9 e 11), empacotado para repetir em outra TV:
+limpeza de apps, a tela inicial redesenhada, o menu **Opcionais** com liga/desliga pela tela e o ajuste de sono.
+
+![A tela inicial do kit, como desenhada no mockup](design/mockup-tela-inicial.png)
 
 Baseado no [tv-detox](https://github.com/Ansub/tv-detox) (licença MIT, em `app/LICENSE`). O commit de
 partida está em `app/BASE_COMMIT.txt`. As mudanças na tela inicial estão em `app/src`.
@@ -77,7 +79,12 @@ Qualquer script aceita outro IP como primeiro argumento: `sh scripts/analisar.sh
 
 ## A tela inicial
 
-Mockup em `design/mockup/` (arquivos de canvas do Claude) e capturas da tela final em `design/`.
+| Mockup | Na TV, com o kit |
+|---|---|
+| ![Mockup da tela inicial](design/mockup-tela-inicial.png) | ![A tela instalada numa TCL](design/tela-final-spotify.png) |
+
+O mockup foi desenhado num canvas do Claude (os arquivos estão em `design/mockup/`). Na TV, os logos são os
+banners de cada app e os ícones são os da própria TV; o resto segue o mockup.
 
 - **Fundo:** grafite sólido `#0E0D0C` (papel de parede "Charcoal", o novo padrão). Os outros fundos
   continuam em Configurações → Plano de fundo.
@@ -89,14 +96,57 @@ Mockup em `design/mockup/` (arquivos de canvas do Claude) e capturas da tela fin
 - **Cartões de baixo:** HDMI, Play Store, Configurações (fundo `rgba(255,255,255,.05)`, borda `.08`) e
   **Adicionar app** (transparente, borda tracejada). Ícones da própria TV.
 - **Rodapé:** "**OK** abre   **Segure OK** para mover, trocar ou remover".
-- **Configurações → Opcionais:** mostra se cast, voz e celular-como-controle estão ligados, e o OK abre a
-  página do app com o botão **Ativar/Desativar**. Um app comum não pode ligar ou desligar outro sozinho;
-  só o sistema ou o adb podem, por isso o menu leva até a página do sistema.
+- **Configurações → Opcionais:** liga/desliga de recursos pela tela, explicado abaixo.
 
-Medido na TV do quarto: ~30 MB de memória e 3–6% de quadros lentos ao passear pelos apps, igual à tela
+Medido na primeira TCL: ~30 MB de memória e 3–6% de quadros lentos ao passear pelos apps, igual à tela
 original do tv-detox.
 
-## O que aprendemos na TV do quarto (TCL RT41K, Android TV 9, 1,4 GB)
+## Opcionais: ligar e desligar pela tela
+
+Três recursos do Android TV ficam rodando o tempo todo, mesmo sem uso, e o kit desliga os três para a TV
+ficar mais leve. Desligado, o app não roda e não ocupa memória. Para usar de novo, não precisa de
+notebook: a tela inicial tem uma seção **Opcionais** só para isso.
+
+| Toggle | App | O que deixa de funcionar quando desligado |
+|---|---|---|
+| **Transmitir do celular** | `com.google.android.apps.mediashell` | Mandar vídeo do celular para a TV (Chromecast embutido) |
+| **Busca por voz** | `com.google.android.katniss` | O botão de microfone do controle |
+| **Celular como controle** | `com.google.android.tv.remote.service` | Usar o app Google TV do celular como controle e teclado |
+
+| Mockup | Na TV |
+|---|---|
+| ![Mockup da seção Opcionais](design/mockup-opcionais.png) | ![Seção Opcionais na TV](design/tv-opcionais.png) |
+
+**Para ligar ou desligar, pelo controle:**
+
+1. Na tela inicial, abra **Configurações → Opcionais**. Cada item mostra se está **Ligado** ou **Desligado**.
+2. Aperte **OK** no recurso. Abre a página dele nas Configurações do Android.
+3. Escolha **Ativar** (ou **Desativar**) e aperte Voltar para retornar à tela inicial.
+
+![Página do recurso com o botão Ativar](design/tv-ativar.png)
+
+**Por que dois passos e não um botão só:** o Android não deixa um app comum (como esta tela inicial) ligar
+ou desligar outro app; só o próprio sistema ou o adb podem. Por isso a seção mostra o estado e leva
+direto à página do sistema, onde o botão **Ativar/Desativar** funciona sem notebook e sem depuração.
+
+**Pelo notebook,** com a Depuração USB ligada, `scripts/tv-toggle` faz o mesmo:
+
+```sh
+scripts/tv-toggle status        # mostra os três
+scripts/tv-toggle cast on       # liga Transmitir do celular
+scripts/tv-toggle voz off       # desliga Busca por voz
+scripts/tv-toggle celular on    # liga Celular como controle
+TV=192.168.1.50:5555 scripts/tv-toggle status   # outra TV
+```
+
+Observações:
+
+- A seção só lista os recursos que existem na TV. Se nenhum existir, ela some do menu.
+- Se a atualização de um deles foi removida para liberar espaço (como na segunda TCL), ao ligar a Play Store
+  baixa a atualização de novo, desde que haja espaço livre.
+- Os textos estão em português e inglês; nos outros idiomas da TV aparecem em inglês.
+
+## O que aprendemos na primeira TCL (RT41K, Android TV 9, 1,4 GB)
 
 - **Antes e depois:** 635 MB livres no início e ~740 MB depois. A TV também passou a usar ~150 MB a menos de swap.
 - **`com.tcl.tv` e `com.tcl.tvinput` ficam ligados:** sem eles o HDMI para de funcionar.
